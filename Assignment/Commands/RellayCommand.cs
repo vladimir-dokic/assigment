@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System;
 using System.Windows.Input;
 
 namespace Assignment.Commands
@@ -10,13 +6,19 @@ namespace Assignment.Commands
     public class RelayCommand : ICommand
     {
         private readonly Action<object> _execute;
+        private readonly Predicate<object> _canExecute;
 
-        public RelayCommand(Action<object> execute)
+        public RelayCommand(Action<object> execute) : this(execute, null)
         {
-            _execute = execute ?? throw new ArgumentNullException(nameof(execute));
         }
 
-        public bool CanExecute(object parameter) => true;
+        public RelayCommand(Action<object> execute, Predicate<object> canExecute)
+        {
+            _execute = execute ?? throw new ArgumentNullException(nameof(execute));
+            _canExecute = canExecute;
+        }
+
+        public bool CanExecute(object parameter) => _canExecute == null || _canExecute(parameter);
 
         public void Execute(object parameter) => _execute(parameter);
 
@@ -25,5 +27,11 @@ namespace Assignment.Commands
             add { CommandManager.RequerySuggested += value; }
             remove { CommandManager.RequerySuggested -= value; }
         }
+
+        /// <summary>
+        /// Asks WPF to re-evaluate <see cref="CanExecute"/>. Needed when the state changes without user
+        /// input (CommandManager only re-queries after keyboard / mouse / focus events).
+        /// </summary>
+        public void RaiseCanExecuteChanged() => CommandManager.InvalidateRequerySuggested();
     }
 }

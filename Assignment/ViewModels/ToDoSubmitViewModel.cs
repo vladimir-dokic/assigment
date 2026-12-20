@@ -1,55 +1,68 @@
-﻿using Assignment.Commands;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Input;
-using System.Windows.Navigation;
+using Assignment.Commands;
+using Assignment.Models;
 
 namespace Assignment.ViewModels
 {
     public class ToDoSubmitViewModel : ViewModelBase
     {
-        private string _itemName { get; set; }
-        private int _selectedPriority { get; set; }
+        private readonly RelayCommand _submitCommand;
+        private string _itemName;
+        private int _selectedPriority;
+
+        public ToDoSubmitViewModel()
+        {
+            Priorities = new List<int> { 1, 2, 3 };
+            _submitCommand = new RelayCommand(SubmitItem, _ => CanSubmit);
+        }
+
+        /// <summary>Raised with the new item when the form is submitted.</summary>
+        public event EventHandler<ToDoItem> ItemSubmitted;
+
         public string ItemName
         {
             get => _itemName;
             set
             {
                 _itemName = value;
-                OnPropertyChanged("ItemName");
+                OnPropertyChanged(nameof(ItemName));
+                _submitCommand.RaiseCanExecuteChanged();
             }
         }
+
+        /// <summary>Selected priority, 0 while nothing is selected.</summary>
         public int SelectedPriority
         {
             get => _selectedPriority;
             set
             {
                 _selectedPriority = value;
-                OnPropertyChanged("SelectedPriority");
+                OnPropertyChanged(nameof(SelectedPriority));
+                _submitCommand.RaiseCanExecuteChanged();
             }
         }
 
-        public List<int> Priorities { get; private set; }
+        public List<int> Priorities { get; }
 
-        public ICommand SubmitCommand { get; private set; }
+        public ICommand SubmitCommand => _submitCommand;
 
-        public ToDoSubmitViewModel() 
+        /// <summary>A name (not blank) and a priority are required.</summary>
+        public bool CanSubmit =>
+            !string.IsNullOrWhiteSpace(ItemName) && Priorities.Contains(SelectedPriority);
+
+        private void SubmitItem(object parameter)
         {
-            Initialize();
-        }
+            if (!CanSubmit)
+                return;
 
-        private void Initialize()
-        {
-            SubmitCommand = new RelayCommand(SubmitItem);
-            Priorities = new List<int> { 1, 2, 3};
-        }
+            var item = new ToDoItem(ItemName.Trim(), SelectedPriority);
 
-        private void SubmitItem(object obj)
-        {
-            throw new NotImplementedException();
+            // Clear the name for the next entry; the chosen priority is kept on purpose.
+            ItemName = string.Empty;
+
+            ItemSubmitted?.Invoke(this, item);
         }
     }
 }

@@ -5,7 +5,11 @@ VisualStudioVersion = 17.9.34723.18
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assignment", "Assignment\Assignment.csproj", "{E091C294-239F-40EB-B5A1-F25ACC25A5AF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assignment.Tests", "Assignment.Tests\Assignment.Tests.csproj", "{D5F2A3B1-8C4E-4F7A-9B2D-3E6C1A5F8B9D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assignment.Tests.Unit", "Assignment.Tests.Unit\Assignment.Tests.Unit.csproj", "{D5F2A3B1-8C4E-4F7A-9B2D-3E6C1A5F8B9D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assignment.Tests.Integration", "Assignment.Tests.Integration\Assignment.Tests.Integration.csproj", "{A1B2C3D4-0001-4A5B-8C9D-111111111111}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assignment.Tests.UI", "Assignment.Tests.UI\Assignment.Tests.UI.csproj", "{A1B2C3D4-0002-4A5B-8C9D-222222222222}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +25,14 @@ Global
 		{D5F2A3B1-8C4E-4F7A-9B2D-3E6C1A5F8B9D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D5F2A3B1-8C4E-4F7A-9B2D-3E6C1A5F8B9D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D5F2A3B1-8C4E-4F7A-9B2D-3E6C1A5F8B9D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1B2C3D4-0001-4A5B-8C9D-111111111111}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1B2C3D4-0001-4A5B-8C9D-111111111111}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1B2C3D4-0001-4A5B-8C9D-111111111111}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1B2C3D4-0001-4A5B-8C9D-111111111111}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1B2C3D4-0002-4A5B-8C9D-222222222222}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1B2C3D4-0002-4A5B-8C9D-222222222222}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1B2C3D4-0002-4A5B-8C9D-222222222222}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1B2C3D4-0002-4A5B-8C9D-222222222222}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
